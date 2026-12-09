@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>telly2x</title>
+<meta name="claude:search" content="Personal homepage for telly2x with three large side by side boxes linking to GitHub, YouTube and LinkedIn. Includes a 1x and 2x light and dark switch, a front facing dog face mascot who sleeps in dark mode, a hidden terminal and a secret code easter egg. Similar to a link in bio page or personal landing page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="telly2x: Tellus on YouTube, GitHub and LinkedIn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700;800&family=Geist+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday personal hub, clean enough for a recruiter, with hidden fun
+   IDEA a race timing board crossed with a SOC console: links are laps, the ticker is an alert feed
+   PICTURE giant telly2x wordmark with the dog mascot sitting on the 1x/2x switch
+   COLOUR paper white / graphite night, black ink, orange accent, sector purple green yellow
+   TYPE Geist 800 display + Geist text, Geist Mono for ticker, board and terminal
+   LAYOUT header with monogram and switch, ticker band, wordmark, timing board rows; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f3,#121315);--ink:light-dark(#0e0e10,#ececea);--mute:light-dark(#5b5d63,#9b9ea4);--line:light-dark(#d6d6d1,#2a2c30);--panel:light-dark(#ffffff,#1a1b1e);--acc:#ff4f00;--s1:#a64dff;--s2:#16b35c;--s3:#f2c200;--rim:light-dark(#1e1916,#5c5550);--mono:"Geist Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;transition:background .3s,color .3s}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header.top{border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding-block:18px;gap:16px}
+.mono{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:var(--ink);color:var(--bg);font:800 17px Geist,sans-serif;letter-spacing:-.04em;cursor:pointer;user-select:none;border:0}
+.mono b{color:var(--acc)}
+.right{display:flex;align-items:flex-end;gap:10px}
+.dog{width:62px;height:54px;display:block;overflow:visible}
+.dog .awake,.dog .asleep{transition:opacity .35s}
+:root[data-theme=dark] .dog .awake{opacity:0}
+:root:not([data-theme=dark]) .dog .asleep{opacity:0}
+.dog .fur{fill:#1e1916;stroke:var(--rim);stroke-width:1}
+.zz{font:700 11px var(--mono);fill:var(--mute)}
+.switch{display:flex;border:1.5px solid var(--ink);border-radius:99px;padding:3px;font:700 14px var(--mono);background:var(--panel)}
+.switch button{border:0;background:none;color:var(--mute);font:inherit;padding:8px 13px;border-radius:99px;cursor:pointer;min-width:46px}
+.switch button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ticker{border-block:1px solid var(--line);background:var(--panel);overflow:hidden;font:500 13px var(--mono);white-space:nowrap}
+.ticker .rail{display:inline-flex;gap:40px;padding-block:10px;padding-left:100%;animation:tick 70s linear infinite}
+.ticker:hover .rail{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-100%)}}
+.sev{font-weight:700;margin-right:8px}
+.sev.low{color:var(--s2)}.sev.info{color:#2f7bff}.sev.med{color:#d99a00}.sev.high{color:var(--acc)}
+body{min-height:100svh;display:flex;flex-direction:column}
+.site{font:800 clamp(22px,2.6vw,28px) Geist,sans-serif;letter-spacing:-.035em;text-decoration:none;display:flex;align-items:center;gap:12px}
+.site .dom b{color:var(--acc);font-weight:800}
+.wrap{width:100%}
+@media(min-width:761px){.card p{min-height:3.1em}}
+.card .ic{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding-block:clamp(32px,6vh,72px)}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px 24px;margin-bottom:22px}
+.intro h1{margin:0;font-size:clamp(26px,3.4vw,40px);font-weight:700;letter-spacing:-.025em;line-height:1.1}
+.intro h1 em{font-style:normal;color:var(--mute);font-weight:500}
+.status{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:18px;background:var(--panel);border:1px solid var(--line);font-size:15px;color:var(--mute)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--s2);box-shadow:0 0 0 4px color-mix(in srgb,var(--s2) 22%,transparent);flex:none}
+.status b{color:var(--ink);font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:clamp(240px,34vh,340px);padding:clamp(20px,2.4vw,30px);border-radius:22px;background:var(--panel);border:1.5px solid var(--line);text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:var(--ink);box-shadow:0 14px 0 -6px var(--c);outline:none}
+.card .ic{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;background:var(--c);color:#fff}
+.card .ic svg{width:34px;height:34px}
+.card h2{margin:0;font-size:clamp(28px,3.2vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.card p{margin:8px 0 0;color:var(--mute)}
+.card .handle{font:500 13px var(--mono);color:var(--mute);margin-top:14px;overflow-wrap:anywhere}
+.arrow{position:absolute;top:clamp(20px,2.4vw,30px);right:clamp(20px,2.4vw,30px);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);font-size:20px;transition:transform .2s,background .2s}
+.card:hover .arrow{background:var(--acc);border-color:var(--acc);color:#fff;transform:rotate(-45deg)}
+.sectors{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:18px}
+.sectors span{height:6px;border-radius:2px;background:var(--line);transition:background .2s}
+.card:hover .sectors span:nth-child(1){background:var(--s1)}
+.card:hover .sectors span:nth-child(2){background:var(--s2);transition-delay:.12s}
+.card:hover .sectors span:nth-child(3){background:var(--s3);transition-delay:.24s}
+footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-block:20px 28px;color:var(--mute);font-size:14px}
+kbd{font:500 12px var(--mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--panel);color:var(--ink)}
+.termbtn{border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 13px var(--mono);border-radius:8px;padding:8px 12px;cursor:pointer}
+.term{position:fixed;inset:auto 0 0 0;max-height:62vh;background:#0b0c0d;color:#d7f7d0;font:14px/1.5 var(--mono);border-top:2px solid var(--acc);display:flex;flex-direction:column;z-index:20;padding-bottom:env(safe-area-inset-bottom,0px)}
+.term[hidden]{display:none}
+.term .bar{display:flex;justify-content:space-between;padding:8px max(5vw,16px);color:#8a8f96;font-size:12px;border-bottom:1px solid #222}
+.term .bar button{background:none;border:0;color:#8a8f96;font:inherit;cursor:pointer;padding:4px 8px}
+.term .out{overflow:auto;padding:12px max(5vw,16px);white-space:pre-wrap;overflow-wrap:anywhere;flex:1}
+.term form{display:flex;gap:8px;padding:10px max(5vw,16px) 14px;border-top:1px solid #222}
+.term .ps{color:var(--acc)}
+.term input{flex:1;background:none;border:0;color:#fff;font:16px var(--mono);outline:none}
+.term .k{color:#7fb8ff}
+.mp{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(0,0,0,.55);cursor:pointer;animation:fade .3s}
+.mp div{text-align:center;color:#fff;padding:28px 16px;width:100%;background:linear-gradient(transparent,rgba(0,0,0,.75) 20%,rgba(0,0,0,.75) 80%,transparent)}
+.mp strong{display:block;font:800 clamp(40px,9vw,96px)/1 Geist,sans-serif;letter-spacing:-.03em;color:var(--s3);text-shadow:3px 3px 0 #000;font-style:italic}
+.mp span{display:block;margin-top:12px;font:500 18px var(--mono)}
+@keyframes fade{from{opacity:0}}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}.card{min-height:0;gap:18px}.card .ic{width:52px;height:52px}.dog{width:52px;height:46px}.switch button{padding:7px 10px;min-width:40px}.mono{display:none}}
+@media(prefers-reduced-motion:reduce){.ticker .rail{animation:none;padding-left:16px}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="site" href="/" id="mono"><span class="mono" aria-hidden="true">T<b>2x</b></span><span class="dom">telly<b>2x</b>.com</span></a>
+    <div class="right">
+      <svg class="dog" viewBox="0 0 72 62" aria-label="Coco" role="img">
+        <path class="fur" d="M17 13C8 9 2 17 5 25c3 1 7-1 11-3Z"/>
+        <path class="fur" d="M55 13c9-4 15 4 12 12-3 1-7-1-11-3Z"/>
+        <path d="M9 17c-2 2-2 5-2 7 2 0 5-1 7-2Z" fill="#6e5f5c"/>
+        <path d="M63 17c2 2 2 5 2 7-2 0-5-1-7-2Z" fill="#6e5f5c"/>
+        <path class="fur" d="M36 5c14 0 22 9 22 21 0 13-9 23-22 23S14 39 14 26C14 14 22 5 36 5Z"/>
+        <path d="M33 9c1 4 0 7-1 10M39 9c-1 4 0 7 1 10M28 12c0 3-1 5-2 7" fill="none" stroke="#3b2f27" stroke-width="1.1" stroke-linecap="round" opacity=".8"/>
+        <ellipse cx="36" cy="38" rx="12.5" ry="10" fill="#7d7771"/>
+        <path d="M29 32c0-3.5 14-3.5 14 0 0 3-3.5 5.5-7 5.5S29 35 29 32Z" fill="#0b0908"/>
+        <ellipse cx="33.5" cy="31.5" rx="1.6" ry=".9" fill="#3a3533"/>
+        <path d="M36 37.5v3M30.5 41.5q5.5 3.5 11 0" fill="none" stroke="#0b0908" stroke-width="1.6" stroke-linecap="round"/>
+        <g class="awake">
+          <circle cx="27" cy="23" r="3.4" fill="#7a3d12"/><circle cx="27" cy="23" r="1.9" fill="#0b0908"/><circle cx="28" cy="22" r=".8" fill="#fff"/>
+          <circle cx="45" cy="23" r="3.4" fill="#7a3d12"/><circle cx="45" cy="23" r="1.9" fill="#0b0908"/><circle cx="46" cy="22" r=".8" fill="#fff"/>
+        </g>
+        <g class="asleep">
+          <path d="M23.5 24q3.5 2.5 7 0M41.5 24q3.5 2.5 7 0" fill="none" stroke="#8a847e" stroke-width="1.6" stroke-linecap="round"/>
+          <text class="zz" x="58" y="10">z</text><text class="zz" x="64" y="4" font-size="13">Z</text>
+        </g>
+        <path d="M21 50q15 8 30 0" fill="none" stroke="#c9b6f0" stroke-width="5.5" stroke-linecap="round"/>
+        <g fill="#fff"><circle cx="25" cy="52.4" r="1"/><circle cx="31" cy="54.4" r="1"/><circle cx="41" cy="54.4" r="1"/><circle cx="47" cy="52.4" r="1"/></g>
+        <circle cx="25" cy="52.4" r=".4" fill="#f2c200"/><circle cx="31" cy="54.4" r=".4" fill="#f2c200"/><circle cx="41" cy="54.4" r=".4" fill="#f2c200"/><circle cx="47" cy="52.4" r=".4" fill="#f2c200"/>
+        <rect x="33.5" y="51.5" width="5" height="5" rx="1.2" fill="#e3b28f"/>
+        <circle cx="36" cy="59" r="2.6" fill="#e3b28f"/>
+      </svg>
+      <div class="switch" role="group" aria-label="Theme">
+        <button id="t1" title="Light mode">1x</button>
+        <button id="t2" title="Dark mode">2x</button>
+      </div>
+    </div>
+  </header>
+</div>
+
+
+<main class="wrap">
+  <div class="intro">
+    <h1>Tellus <em>· security analyst, Cleveland</em></h1>
+    <div class="status"><i></i><span>Currently: <b id="now"></b></span></div>
+  </div>
+  <section class="cards" id="rows" aria-label="Links"></section>
+</main>
+
+<div class="wrap">
+  <footer>
+    <span>© <span id="yr"></span> telly2x · Cleveland, Ohio</span>
+    <button class="termbtn" id="openTerm">Press <kbd>/</kbd> for terminal</button>
+  </footer>
+</div>
+
+<div class="term" id="term" hidden>
+  <div class="bar"><span>tellus@telly2x:~</span><button id="closeTerm">close ✕</button></div>
+  <div class="out" id="out"></div>
+  <form id="tf"><span class="ps">$</span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Command"></form>
+</div>
+
+<script>
+{
+/* ======== EDIT THESE ======== */
+const STATUS = "writing Sigma rules and waiting on GTA 6";
+const LINKS = [
+  {name:"GitHub",   note:"Detection rules, scripts and homelab code", url:"https://github.com/Telly2x", handle:"github.com/Telly2x", icon:"gh", color:"#24292f"},
+  {name:"YouTube",  note:"Videos, clips and builds",                  url:"https://www.youtube.com/@Tellus2x", handle:"youtube.com/@Tellus2x", icon:"yt", color:"#ff0033"},
+  {name:"LinkedIn", note:"Work history and getting in touch",         url:"https://www.linkedin.com/in/tellus-andrews-12b04a273/", handle:"linkedin.com/in/tellus-andrews", icon:"li", color:"#0a66c2"}
+];
+const ALERTS = [
+  ["low","Tellus has not touched grass in 3 days"],
+  ["info","Dog walk scheduled for 5:00 PM. Attendance mandatory"],
+  ["med","Unusual number of GTA 6 trailer rewatches detected"],
+  ["low","Coffee levels trending down. Analyst performance at risk"],
+  ["info","New visitor on telly2x.com. Probably you. Hi"],
+  ["high","Parlay leg 4 of 4 failed. Again"],
+  ["low","Homelab container restarted for no reason. Investigating"],
+  ["info","Rule tuned. False positives reduced. Analyst mildly smug"]
+];
+/* ============================ */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ICON = {
+  yt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15V9l5.8 3-5.8 3Z"/></svg>',
+  gh:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg>',
+  li:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2ZM8 19H5V9.5h3V19ZM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5ZM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5S12.8 13 12.8 14.3V19h-3V9.5h2.8v1.3c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.6 2 3.6 4.7V19Z"/></svg>'
+};
+
+$('now').textContent = STATUS;
+$('yr').textContent = new Date().getFullYear();
+$('rows').innerHTML = LINKS.map(l => `<a class="card" href="${esc(l.url)}" target="_blank" rel="noopener" style="--c:${esc(l.color)}">
+  <span class="ic">${ICON[l.icon]||''}</span><span class="arrow">→</span>
+  <div><h2>${esc(l.name)}</h2><p>${esc(l.note)}</p><div class="handle">${esc(l.handle)}</div>
+  <div class="sectors"><span></span><span></span><span></span></div></div></a>`).join('');
+
+
+
+/* theme: 1x light, 2x dark */
+const root = document.documentElement;
+const setTheme = (t, save) => {
+  root.dataset.theme = t;
+  $('t1').setAttribute('aria-pressed', t === 'light');
+  $('t2').setAttribute('aria-pressed', t === 'dark');
+  if (save) try { localStorage.setItem('t2x-theme', t) } catch (e) {}
+};
+let saved = null; try { saved = localStorage.getItem('t2x-theme') } catch (e) {}
+setTheme(saved || root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+$('t1').onclick = () => setTheme('light', true);
+$('t2').onclick = () => setTheme('dark', true);
+
+/* console message */
+console.log('%c\n  ████ ████ ██ ██\n   ██     █  ███ \n   ██  ████ ██ ██\n   ██  █        \n   ██  ████     \n', 'color:#ff4f00;font-weight:bold');
+console.log('%cIf you are poking around in here, we should talk. → LinkedIn on the homepage.', 'font:14px monospace');
+
+/* terminal */
+const term = $('term'), out = $('out'), cmd = $('cmd');
+const print = h => { out.innerHTML += h + '\n'; out.scrollTop = out.scrollHeight; };
+const go = name => { const l = LINKS.find(x => x.name.toLowerCase() === name); if (l) { print('opening ' + esc(l.url) + ' …'); window.open(l.url, '_blank', 'noopener'); } };
+const CMDS = {
+  help: () => print('commands: <span class="k">whoami  links  youtube  github  linkedin  status  theme  dog  alerts  sudo hire tellus  clear  exit</span>'),
+  whoami: () => print('tellus\nsecurity analyst · cleveland, oh\nfocus: detection engineering and incident response\ncerts: CompTIA Security+'),
+  links: () => LINKS.forEach(l => print(`<span class="k">${esc(l.name.toLowerCase()).padEnd(10)}</span>${esc(l.url)}`)),
+  youtube: () => go('youtube'), github: () => go('github'), linkedin: () => go('linkedin'),
+  status: () => print(esc(STATUS)),
+  theme: () => { setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true); print('theme set to ' + (root.dataset.theme === 'dark' ? '2x' : '1x')); },
+  dog: () => print(root.dataset.theme === 'dark' ? 'coco is asleep. be quiet.' : 'coco says woof. (switch to 2x and she naps)'),
+  alerts: () => ALERTS.forEach(([s,t]) => print(`[${s.toUpperCase()}] ${esc(t)}`)),
+  'sudo hire tellus': () => print('[sudo] password for recruiter: ********\naccess granted. redirecting to LinkedIn…') || setTimeout(() => go('linkedin'), 900),
+  sudo: () => print('nice try. this incident has been logged.'),
+  clear: () => { out.innerHTML = ''; },
+  exit: () => closeT(), ls: () => print('youtube/  github/  linkedin/  secrets.txt'),
+  'cat secrets.txt': () => print('↑ ↑ ↓ ↓ ← → ← → b a')
+};
+const openT = () => { term.hidden = false; if (!out.innerHTML) print('telly2x shell. type <span class="k">help</span> to start.'); cmd.focus(); };
+const closeT = () => { term.hidden = true; };
+$('openTerm').onclick = openT; $('closeTerm').onclick = closeT;
+$('tf').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = cmd.value.trim().toLowerCase(); cmd.value = '';
+  if (!v) return;
+  print('<span class="ps">$</span> ' + esc(v));
+  (CMDS[v] || (() => print(`command not found: ${esc(v)}. try <span class="k">help</span>`)))();
+});
+
+/* mission passed: konami code, or tap the logo 5 times */
+const mission = () => {
+  if (document.querySelector('.mp')) return;
+  const m = document.createElement('div'); m.className = 'mp';
+  m.innerHTML = '<div><strong>MISSION PASSED</strong><span>+ respect · you found the secret</span></div>';
+  m.onclick = () => m.remove(); document.body.appendChild(m);
+  setTimeout(() => m.remove(), 4000);
+};
+const seq = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a']; let k = 0;
+document.addEventListener('keydown', e => {
+  const typing = document.activeElement === cmd;
+  if (e.key === '/' && !typing) { e.preventDefault(); openT(); return; }
+  if (e.key === 'Escape') closeT();
+  if (typing) return;
+  k = (e.key === seq[k] || e.key.toLowerCase() === seq[k]) ? k + 1 : (e.key === seq[0] ? 1 : 0);
+  if (k === seq.length) { k = 0; mission(); }
+});
+let taps = 0, tt; $('mono').onclick = e => { e.preventDefault(); taps++; clearTimeout(tt); tt = setTimeout(() => taps = 0, 1200); if (taps >= 5) { taps = 0; mission(); } };
+}
+</script>
+</body>
+</html>
